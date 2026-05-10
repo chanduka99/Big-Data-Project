@@ -32,33 +32,7 @@ A lambda architecture implementation for real-time and batch clickstream analyti
 
 This project implements a **lambda architecture** consisting of a speed layer for real-time flash sale detection and a batch layer for daily user segmentation and analytics.
 
-```
-                        ┌──────────────────────────────────────────────────────┐
-                        │                   SPEED LAYER                        │
-                        │                                                      │
-┌──────────────┐        │   ┌───────────┐     ┌────────────────┐               │
-│   Event      │───────▶│   │   Kafka   │────▶│ Spark Streaming│──▶ Flash Sale │
-│  Simulator   │        │   │  Broker   │     │  (10-min window)│    Alerts    │
-│              │        │   └─────┬─────┘     └───────┬────────┘               │
-└──────────────┘        │         │                   │                         │
-                        │         │                   ▼                         │
-                        │         │            Parquet Files                    │
-                        └─────────┼────────────────────────────────────────────┘
-                                  │
-                        ┌─────────┼────────────────────────────────────────────┐
-                        │         ▼           BATCH LAYER                      │
-                        │   ┌───────────┐     ┌────────────────┐               │
-                        │   │   JSONL   │────▶│    Airflow     │──▶ Daily      │
-                        │   │   Logs    │     │  (Daily 2 AM)  │   Reports     │
-                        │   └───────────┘     └───────┬────────┘               │
-                        │                             │                        │
-                        │                             ▼                        │
-                        │                      ┌─────────────┐                 │
-                        │                      │  PostgreSQL  │                │
-                        │                      │  Analytics   │                │
-                        │                      └─────────────┘                 │
-                        └──────────────────────────────────────────────────────┘
-```
+![architecture](architecture.png)
 
 ## System Components
 
