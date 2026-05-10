@@ -7,7 +7,6 @@ A lambda architecture implementation for real-time and batch clickstream analyti
 [![Apache Spark](https://img.shields.io/badge/Spark-3.5.0-orange.svg)](https://spark.apache.org/)
 [![Apache Airflow](https://img.shields.io/badge/Airflow-3.1.6-017CEE.svg)](https://airflow.apache.org/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED.svg)](https://docs.docker.com/compose/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
@@ -311,11 +310,3 @@ docker compose exec postgres psql -U airflow -d analytics -c "\dt"
 ```
 
 ---
-
-## License
-
-This project is licensed under the MIT License.
-
-## Author
-
-**Lasitha Harshana** — [GitHub](https://github.com/lasithaharshana)
